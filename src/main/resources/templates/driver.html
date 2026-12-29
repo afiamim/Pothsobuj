@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pothsobuj</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/style.css}"></head><body>
+<nav th:replace="~{nav :: nav}"></nav><main class="wide"><h1>Driver dashboard</h1>
+    <p class="card alert" th:unless="${verified}">An admin must verify you before you can accept rides.</p>
+    <div class="row"><section class="card"><h2>New ride request</h2><p th:if="${request == null}">No open requests.</p><div th:if="${request != null}"><p th:text="${request.origin + ' to ' + request.destination}"></p><form th:action="@{/rides/{id}/accept(id=${request.id})}" method="post"><button>Accept ride</button></form></div><a th:href="@{/rides}">See all rides</a></section><section class="card"><h2>Road hazard</h2><p th:if="${latestHazard == null}">No active reports.</p><p th:if="${latestHazard != null}" th:text="${latestHazard.type + ', ' + latestHazard.area + ': ' + latestHazard.description}"></p><a class="btn" th:href="@{/hazards}">Report a hazard</a></section></div>
+    <div class="row"><section class="card"><h2>Your rides by status</h2><div th:replace="~{charts :: donut(${statusSlices})}"></div></section><section class="card"><h2>Rides this week</h2><div th:replace="~{charts :: bars(${week})}"></div></section></div>
+</main></body></html>
