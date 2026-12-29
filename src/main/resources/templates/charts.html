@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="donut(slices)" class="donut"><p th:if="${slices.isEmpty()}">No data yet.</p>
+    <svg th:unless="${slices.isEmpty()}" viewBox="0 0 42 42" aria-hidden="true"><circle th:each="s : ${slices}" class="seg" cx="21" cy="21" r="15.9" fill="none" stroke-width="8" pathLength="100" th:attr="stroke=${s.color()},stroke-dasharray=${s.pct() + ' ' + (100 - s.pct())},stroke-dashoffset=${s.offset()}"></circle></svg>
+    <div><div th:each="s : ${slices}"><i th:style="${'background:' + s.color()}"></i><span th:text="${s.label() + ': ' + #numbers.formatDecimal(s.pct(), 1, 0) + '%'}"></span></div></div></div>
+<div th:fragment="bars(list)" class="cols"><div th:each="b : ${list}"><span th:text="${b.value()}"></span><div class="col" th:style="${'height:' + b.height() + 'px'}"></div><span th:text="${b.label()}"></span></div></div>
+</body></html>
