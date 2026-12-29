@@ -12,17 +12,19 @@ public class SecurityConfig {
 
   @Bean UserDetailsService userDetails(UserRepo repo) {
     return name -> repo.findByUsername(name)
-        .map(u -> User.withUsername(u.username).password(u.password).roles(u.role).build())
-        .orElseThrow(() -> new UsernameNotFoundException(name));
+            .map(u -> User.withUsername(u.username).password(u.password).roles(u.role).build())
+            .orElseThrow(() -> new UsernameNotFoundException(name));
   }
 
   @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {
     http.authorizeHttpRequests(a -> a
-          .requestMatchers("/", "/login", "/register", "/style.css").permitAll()
-          .requestMatchers("/admin/**").hasRole("ADMIN")
-          .anyRequest().authenticated())
-        .formLogin(f -> f.loginPage("/login").defaultSuccessUrl("/dashboard", true).permitAll())
-        .logout(l -> l.logoutSuccessUrl("/login"));
+                    .requestMatchers("/", "/login", "/register", "/style.css").permitAll()
+                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/plan", "/trips/**").hasRole("USER")
+                    .requestMatchers("/rides/**").hasAnyRole("USER", "DRIVER")
+                    .anyRequest().authenticated())
+            .formLogin(f -> f.loginPage("/login").defaultSuccessUrl("/dashboard", true).permitAll())
+            .logout(l -> l.logoutSuccessUrl("/login"));
     return http.build();
   }
 }
