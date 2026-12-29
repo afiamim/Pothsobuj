@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pothsobuj</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/style.css}"></head><body>
+<nav th:replace="~{nav :: nav}"></nav><main>
+<h1>Your travel</h1><div class="grid"><div class="card"><span class="num" th:text="${trips.size()}"></span>saved trips</div><div class="card"><span class="num" th:text="${co2 + ' kg'}"></span>estimated CO₂</div><div class="card"><span class="num" th:text="${'৳' + cost}"></span>estimated fuel cost</div></div>
+<p class="card alert" th:if="${!trips.isEmpty()}" th:text="${'Average per trip: ' + #numbers.formatDecimal(co2 / trips.size(), 1, 1) + ' kg CO₂. Compare routes before your next trip to lower it.'}"></p>
+<h2>Favorite routes</h2><p th:if="${favorites.isEmpty()}">Star a trip in your history to keep it here.</p>
+<div class="card" th:each="t : ${favorites}"><b th:text="${t.origin + ' to ' + t.destination}"></b> <span th:text="${t.routeName}"></span></div>
+<h2>CO₂ per trip</h2><div th:each="t : ${trips}"><span th:text="${t.origin + ' to ' + t.destination + ': ' + t.co2Kg + ' kg'}"></span><div class="bar" th:style="${'width:' + (t.co2Kg * 100 / (maxCo2 > 0 ? maxCo2 : 1)) + '%'}"></div></div>
+<h2>History</h2><p th:if="${trips.isEmpty()}">No trips yet. Plan one and save a route.</p>
+<div class="card" th:each="t : ${trips}"><b th:text="${t.origin + ' to ' + t.destination}"></b><div class="mute" th:text="${t.routeName + ', ' + t.distanceKm + ' km, ' + t.co2Kg + ' kg CO₂, ৳' + t.cost}"></div><form th:action="@{/trips/{id}/favorite(id=${t.id})}" method="post"><button th:text="${t.favorite ? '★ Remove favorite' : '☆ Add favorite'}"></button></form></div>
+</main></body></html>

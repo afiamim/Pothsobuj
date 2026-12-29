@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pothsobuj</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/style.css}"></head><body>
+<nav th:replace="~{nav :: nav}"></nav><main>
+<h1>Admin</h1><div class="grid"><div class="card"><span class="num" th:text="${users}"></span>users</div><div class="card"><span class="num" th:text="${trips}"></span>trips</div><div class="card"><span class="num" th:text="${hazards.size()}"></span>active hazards</div></div>
+<div class="card alert" th:each="h : ${hazards}"><b th:text="${h.type + ' in ' + h.area}"></b><p th:text="${h.description}"></p><form th:action="@{/admin/resolve/{id}(id=${h.id})}" method="post"><button>Mark resolved</button></form></div>
+<h2>Hazard analytics</h2><p th:each="e : ${byType}" th:text="${e.key + ': ' + e.value}"></p>
+<h2>Users</h2><div class="card" th:each="u : ${userList}"><b th:text="${u.username}"></b> <span class="mute" th:text="${u.role}"></span><form th:if="${u.role == 'DRIVER' and !u.verified}" th:action="@{/admin/users/{id}/verify(id=${u.id})}" method="post"><button>Verify driver</button></form><form th:if="${u.role != 'ADMIN'}" th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post"><button>Delete user and trips</button></form></div>
+<h2>System monitoring</h2><p th:text="${'Running for ' + uptime + ' min, using ' + memory + ' MB of memory'}"></p>
+</main></body></html>

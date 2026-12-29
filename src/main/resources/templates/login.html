@@ -1,0 +1,7 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pothsobuj</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/style.css}"></head><body>
+<div class="split"><div class="panel"><h2>Pothsobuj</h2><h1>Plan. Compare.<br>Travel safer.</h1><p>For travelers who want greener, safer routes, and admins who keep reports accurate.</p><p>Eco route comparison</p><p>Community hazard map</p><p>Trip history and favorites</p></div><main><h1>Portal access</h1>
+<p th:if="${param.error}">Wrong username or password.</p><p th:if="${param.registered}">Account created. Log in below.</p>
+<p th:if="${param.invalid}">Choose an unused username and a password of 6+ characters.</p>
+<form class="card" th:action="@{/login}" method="post"><h2>Log in</h2><input name="username" placeholder="Username" required><input type="password" name="password" placeholder="Password" required><button>Log in</button></form>
+<form class="card" th:action="@{/register}" method="post"><h2>Create account</h2><input name="username" placeholder="Username" required><input type="password" name="password" placeholder="Password (6+ characters)" minlength="6" required><select name="role"><option value="USER">I want to travel</option><option value="DRIVER">I am a driver</option></select><button>Create account</button></form>
+</main></div></body></html>
