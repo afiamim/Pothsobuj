@@ -9,7 +9,7 @@ public class ApiController {
   public ApiController(RouteService r, HazardRepo h) { routes = r; hazards = h; }
 
   @GetMapping("/routes") List<RouteService.Option> routes(@RequestParam String from, @RequestParam String to,
-      @RequestParam double distance, @RequestParam(defaultValue = "car") String vehicle) {
+                                                          @RequestParam double distance, @RequestParam(defaultValue = "car") String vehicle) {
     return routes.compare(from, to, distance, vehicle);
   }
 
