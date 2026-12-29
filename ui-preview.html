@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pothsobuj UI preview</title><style>
+:root{color-scheme:light;--bg:#f3f2fb;--card:#fff;--ink:#1f1b3a;--mute:#625e80;--brand:#43358f;--leaf:#0f8f83;--sun:#f2994a;--brick:#c93c66;--line:#dcd8f0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#13111f;--card:#1f1c31;--ink:#eeecfa;--mute:#b0abce;--brand:#5a49b5;--leaf:#3cc4b4;--sun:#f5ab66;--brick:#ef7398;--line:#37324f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+nav{background:var(--brand);color:#fff;display:flex;flex-wrap:wrap;gap:18px;padding:14px 20px;align-items:center}
+nav a{color:#fff;text-decoration:none}nav b{font:700 20px Sora,sans-serif;margin-right:auto}
+main{max-width:860px;margin:auto;padding:20px}h1,h2{font-family:Sora,sans-serif;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.num{font:700 26px Sora,sans-serif;display:block}.mute{color:var(--mute)}
+input,select,button{font:inherit;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin:4px 0}
+button{background:var(--brand);color:#fff;border:0;font-weight:600;cursor:pointer}nav button{width:auto;padding:4px 12px;border:1px solid #fff}
+.track{height:8px;border-radius:8px;background:var(--sun);margin:10px 0;position:relative}
+.track:before,.track:after{content:"";position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--ink)}
+.track:before{left:0}.track:after{right:0}.best{border:2px solid var(--leaf)}.best .track{background:var(--leaf)}
+.High .track{background:var(--brick)}.alert{border-left:6px solid var(--sun)}
+.map{height:320px;border-radius:10px;margin:12px 0;z-index:0}.bar{height:10px;border-radius:5px;background:#0f8f83;margin:4px 0 12px}
+.hero{text-align:center;padding:40px 0}.hero h1{font-size:clamp(34px,7vw,58px);margin:0}.btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));min-height:100vh}.panel{background:var(--brand);color:#fff;padding:48px}.split main{width:100%;max-width:460px;align-self:center}
+@media(min-width:900px){body:has(nav.side){padding-left:200px}nav.side{position:fixed;left:0;top:0;bottom:0;width:200px;flex-direction:column;align-items:stretch}nav.side b{margin:0 0 12px}}
+.lp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;background:#1f1b3a;color:#fff;border-radius:24px;padding:36px}
+.lp h1{font-size:clamp(30px,5vw,46px);margin:0}.lp svg{width:100%}.lp .btn{background:#3cc4b4;color:#13111f;font-weight:600}
+.lp-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:32px}.lp-list div{border-top:6px solid}
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script></head><body>
+<nav class="side"><b>Pothsobuj</b><a href="#home">Home</a><a href="#login">Log in</a><a href="#rides">Rides</a><a href="#jam">Jam Assist</a><a href="#dash">Dashboard</a><a href="#plan">Plan trip</a><a href="#haz">Hazards</a><a href="#adm">Admin</a></nav><main>
+<p class="mute">UI preview with sample data. Buttons do nothing here.</p><div id="home"><section class="lp"><div><h1>Which way is kinder to your journey?</h1><p>See three routes side by side, with carbon, fuel cost, crowd level and reported hazards, before you leave.</p><a class="btn" href="#login">Compare routes</a></div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Three routes between Dhaka and Tangail">
+<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M50 250C60 130 170 60 350 50" stroke="#f2994a"/><path d="M50 250C150 240 160 150 230 140S330 110 350 50" stroke="#ef7398"/><path d="M50 250C200 290 390 220 350 50" stroke="#3cc4b4" stroke-width="11"/></g>
+<g fill="#fff" stroke="#1f1b3a" stroke-width="5"><circle cx="50" cy="250" r="12"/><circle cx="350" cy="50" r="12"/></g>
+<g fill="#fff" font-size="15"><text x="30" y="285">Dhaka</text><text x="315" y="28">Tangail</text><text x="70" y="90">Highway</text><text x="190" y="175">City road</text><text x="240" y="275">Green bypass</text></g></svg></section>
+<section class="lp-list"><div style="border-color:#3cc4b4"><h2>Choose greener</h2><p>The recommended route balances carbon, time and crowd.</p></div><div style="border-color:#f2994a"><h2>Know the road</h2><p>Travelers mark floods, accidents and damaged roads on the map.</p></div><div style="border-color:#ef7398"><h2>See your impact</h2><p>Save trips and follow your estimated CO₂ and fuel cost.</p></div></section></div><div id="login" class="split" style="min-height:0"><div class="panel"><h2>Pothsobuj</h2><h1>Plan. Compare.<br>Travel safer.</h1><p>For travelers who want greener, safer routes, and admins who keep reports accurate.</p><p>Eco route comparison</p><p>Community hazard map</p><p>Trip history and favorites</p></div><div style="padding:20px"><h2>Portal access</h2><input placeholder="Username"><input type="password" placeholder="Password"><button>Log in</button><h2>Create account</h2><input placeholder="Username"><input type="password" placeholder="Password"><select name="role"><option value="USER">I want to travel</option><option value="DRIVER">I am a driver</option></select><button>Create account</button></div></div>
+<h1 id="plan">Plan a trip</h1><div class="card"><div class="grid"><input value="Dhaka"><input value="Tangail"><input value="100"><select><option>Car</option></select></div><button>Compare routes</button></div>
+<div id="map" class="map"></div><script>const m=L.map('map').setView([24.03,90.17],9);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.marker([23.81,90.41]).addTo(m);L.marker([24.25,89.92]).addTo(m);L.polyline([[23.81,90.41],[24.25,89.92]]).addTo(m);</script><div class="card Medium"><h2>Highway</h2><div class="track"></div>100 km, 133 min, 19.3 kg CO₂<div class="mute">8.3 L, ৳1083, crowd Medium</div></div>
+<div class="card High"><h2>City road</h2><div class="track"></div>92 km, 251 min, 22.1 kg CO₂<div class="mute">9.6 L, ৳1246, crowd High</div></div>
+<div class="card best Low"><h2>Green bypass (recommended)</h2><div class="track"></div>110 km, 174 min, 19.1 kg CO₂<div class="mute">8.3 L, ৳1073, crowd Low</div></div>
+<h1 id="dash">Your travel</h1><div class="grid"><div class="card"><span class="num">3</span>saved trips</div><div class="card"><span class="num">42.6 kg</span>estimated CO₂</div><div class="card"><span class="num">৳2410</span>estimated fuel cost</div></div>
+<h2>Favorite routes</h2><div class="card"><b>Dhaka to Tangail</b> Green bypass</div><h2>CO₂ per trip</h2>Dhaka to Tangail<div class="bar" style="width:80%"></div>Tangail to Dhaka<div class="bar" style="width:60%"></div><h1 id="haz">Road hazards</h1><div class="card alert"><b>Flooding in Tangail</b><p>Water over the road near the bus stand.</p><span class="mute">Reported by sample_user</span></div>
+<h1 id="adm">Admin</h1><div class="grid"><div class="card"><span class="num">12</span>users</div><div class="card"><span class="num">30</span>trips</div><div class="card"><span class="num">1</span>active hazards</div></div>
+<h2>Hazard analytics</h2><p>Flooding: 1</p><h2>Users</h2><div class="card"><b>sample_user</b> <span class="mute">USER</span><button>Delete user and trips</button></div><h2>System monitoring</h2><p>Running for 42 min, using 180 MB of memory</p><h1 id="rides">Rides</h1><div class="card"><b>Dhaka to Tangail</b><p>ACCEPTED, driver sample_driver</p><button>Cancel</button></div><h2>Admin: driver approval</h2><div class="card"><b>new_driver</b><button>Verify driver</button></div><h1 id="jam">Jam Assist simulation</h1><div id="lane" style="position:relative;height:44px;background:#555;border-radius:8px"></div><button id="brake">Brake car 3</button><p id="msg" class="card alert" aria-live="polite">Traffic is flowing.</p><script>(() => {
+const lane = document.getElementById('lane'), msg = document.getElementById('msg');
+const cars = Array.from({length: 10}, (_, i) => {
+  const el = document.createElement('div');
+  el.textContent = i + 1;
+  el.style.cssText = 'position:absolute;top:10px;width:22px;text-align:center;border-radius:4px;color:#000';
+  lane.appendChild(el);
+  return {el, pos: 900 - i * 100, v: 60};
+});
+let brakeTicks = 0;
+document.getElementById('brake').onclick = () => brakeTicks = 40;
+setInterval(() => {
+  const gaps = cars.map((c, i) => (cars[(i + 9) % 10].pos - c.pos + 1000) % 1000);
+  cars.forEach((c, i) => {
+    const target = i === 2 && brakeTicks > 0 ? 0 : Math.max(0, Math.min(60, (gaps[i] - 30) * 1.2));
+    c.v += Math.max(-8, Math.min(2, target - c.v));
+  });
+  cars.forEach(c => {
+    c.pos = (c.pos + c.v * 0.05) % 1000;
+    c.el.style.left = (c.pos / 1000 * 95) + '%';
+    c.el.style.background = c.v < 30 ? '#ef7398' : '#3cc4b4';
+  });
+  brakeTicks = Math.max(0, brakeTicks - 1);
+  const slow = cars.map((c, i) => i).filter(i => cars[i].v < 30);
+  const front = slow.find(i => gaps[i] > 60 && !(i === 2 && brakeTicks > 0));
+  msg.textContent = front !== undefined ? `Car ${front + 1}: road ahead is clear, move off smoothly.`
+    : slow.length ? 'Slowdown: cars behind, slow early and keep your gap.' : 'Traffic is flowing.';
+}, 100);
+})();
+</script></main></body></html>
